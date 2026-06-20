@@ -14,7 +14,7 @@ La solucion esta organizada bajo una estructura por capas:
 - `ajax/`: operaciones asincronas del odontograma y actualizaciones dinamicas.
 - `conexion_reporte/`: conexion utilizada por reportes.
 - `Plantilla/`, `css/`, `js/`, `img/`, `src/`: recursos visuales, librerias, estilos y assets.
-- `bd_hc_odontologia.sql`: script de base de datos del sistema.
+- `modelo/model_example.php`: plantilla segura de conexion sin credenciales reales.
 
 ## Modulos principales
 
@@ -68,7 +68,7 @@ La solucion esta organizada bajo una estructura por capas:
    bd_hc_odontologia
    ```
 
-4. Importar el script:
+4. Importar el script de base de datos entregado por separado:
 
    ```bash
    bd_hc_odontologia.sql
@@ -88,7 +88,7 @@ La solucion esta organizada bajo una estructura por capas:
 
 ## Configuracion de base de datos
 
-El proyecto original utiliza la base de datos `bd_hc_odontologia` en `localhost`. Para evitar exponer credenciales reales en el repositorio, se incluye `modelo/model_example.php` como plantilla profesional de conexion.
+El proyecto original utiliza la base de datos `bd_hc_odontologia` en `localhost`. Para evitar exponer credenciales reales en el repositorio, los archivos reales de conexion deben mantenerse fuera de GitHub y se incluye `modelo/model_example.php` como plantilla profesional de conexion.
 
 Variables sugeridas:
 
@@ -107,6 +107,7 @@ En entornos productivos se recomienda:
 - Usar contrasenas robustas.
 - Restringir permisos de base de datos al minimo necesario.
 - No versionar archivos con credenciales reales.
+- No subir `modelo/modelo_conexion.php`, `modelo/conexiondbodontograma.php`, `modelo/conexiondbodontogramafinal.php`, `modelo/nuevaConexion.php`, `modelo/nuevaConexionfinal.php` ni `conexion_reporte/r_conexion.php` si contienen credenciales locales o productivas.
 
 ## Modelo de datos
 
@@ -177,14 +178,15 @@ SISTEMAODONTOLOGICO/
 ├── Plantilla/
 ├── src/
 ├── vista/
-├── bd_hc_odontologia.sql
 ├── .gitignore
 └── README.md
 ```
 
 ## Versionamiento de archivos SQL
 
-Los archivos `.sql` no estan excluidos en `.gitignore` porque forman parte importante de la instalacion, restauracion y documentacion del sistema. Esto permite conservar el script de base de datos junto con el codigo fuente.
+Los archivos `.sql` no deben subirse al repositorio porque pueden contener estructura sensible, datos de pacientes, usuarios, procedimientos, credenciales historicas o informacion operativa de la clinica. El archivo `.gitignore` excluye dumps y scripts de base de datos para proteger la informacion.
+
+Para instalar el sistema, el script `bd_hc_odontologia.sql` debe manejarse como recurso privado y entregarse por un canal seguro cuando sea necesario.
 
 ## Estado del proyecto
 

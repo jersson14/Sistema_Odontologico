@@ -18,6 +18,12 @@ vendor/
 config.local.php
 conexion.local.php
 *_local.php
+modelo/modelo_conexion.php
+modelo/conexiondbodontograma.php
+modelo/conexiondbodontogramafinal.php
+modelo/nuevaConexion.php
+modelo/nuevaConexionfinal.php
+conexion_reporte/r_conexion.php
 
 # Logs y temporales
 *.log
@@ -38,5 +44,9 @@ cache/
 composer.phar
 
 # Base de datos
-# Los archivos .sql se versionan intencionalmente para documentar e instalar la base de datos.
-!*.sql
+# No subir dumps, backups ni scripts de base de datos al repositorio.
+*.sql
+*.dump
+*.db
+*.sqlite
+*.sqlite3
