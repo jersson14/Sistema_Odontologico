@@ -1,0 +1,42 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dependencias descargables
+node_modules/
+vendor/
+
+# Archivos de entorno y credenciales
+.env
+.env.*
+!.env.example
+config.local.php
+conexion.local.php
+*_local.php
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+temp/
+cache/
+
+# Backups y exportaciones locales
+*.bak
+*.backup
+*.old
+*.zip
+*.rar
+*.7z
+
+# Archivos generados por PHP/Composer
+composer.phar
+
+# Base de datos
+# Los archivos .sql se versionan intencionalmente para documentar e instalar la base de datos.
+!*.sql
