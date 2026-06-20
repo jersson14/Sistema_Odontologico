@@ -16,6 +16,64 @@ La solucion esta organizada bajo una estructura por capas:
 - `Plantilla/`, `css/`, `js/`, `img/`, `src/`: recursos visuales, librerias, estilos y assets.
 - `modelo/model_example.php`: plantilla segura de conexion sin credenciales reales.
 
+## Arquitectura del sistema
+
+El sistema sigue una arquitectura por capas (cliente-servidor, 3 capas) sobre PHP nativo, sin framework MVC formal pero con separacion logica entre vista, controlador y modelo.
+
+```mermaid
+flowchart TB
+    subgraph Cliente["Capa de Presentacion (Cliente)"]
+        A[Navegador Web]
+    end
+
+    subgraph Vista["Capa Vista"]
+        B[vista/]
+        B1[Plantilla/ - AdminLTE/Bootstrap]
+        C[ajax/ - Operaciones asincronas]
+    end
+
+    subgraph Controlador["Capa Controlador"]
+        D[controlador/]
+        D1[PHPMailer]
+    end
+
+    subgraph Modelo["Capa Modelo / Datos"]
+        E[modelo/]
+        E1[conexion_reporte/]
+    end
+
+    subgraph Reportes["Generacion de Reportes"]
+        F[vista/libreporte/]
+        F1[mPDF / FPDI]
+    end
+
+    subgraph BD["Base de Datos"]
+        G[(MySQL/MariaDB<br/>bd_hc_odontologia)]
+    end
+
+    A -->|HTTP Request| B
+    B --> B1
+    A -->|AJAX/JSON| C
+    B -->|Llama a| D
+    C -->|Llama a| D
+    D --> D1
+    D -->|Consultas/Persistencia| E
+    E -->|mysqli/PDO| G
+    D -->|Solicita reporte| F
+    F --> F1
+    F1 --> E1
+    E1 -->|Lectura de datos| G
+    D -->|Respuesta HTML/JSON| A
+```
+
+**Flujo general:**
+
+1. El navegador solicita una pantalla (`vista/`) o dispara una accion AJAX (`ajax/`).
+2. La solicitud es procesada por el `controlador/` correspondiente, que aplica la logica de negocio.
+3. El controlador invoca al `modelo/` para leer o persistir datos en MySQL/MariaDB.
+4. Para reportes, el flujo usa `conexion_reporte/` junto con mPDF/FPDI para generar PDFs, boletas, vouchers y comprobantes.
+5. El controlador devuelve la respuesta (HTML renderizado o JSON) hacia la vista o el cliente AJAX.
+
 ## Modulos principales
 
 - Gestion de pacientes: registro, edicion, busqueda, listado y control de estado.
