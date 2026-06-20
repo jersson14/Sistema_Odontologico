@@ -9,14 +9,14 @@
 		    $this->servidor = "localhost";
 			$this->usuario = "root";
 			$this->contrasena = "";
-			$this->basedatos = "bd_hc_odontologia";
+			$this->basedatos = "nombre_base_de_datos";
 		}
 		function conectar(){
 			$this->conexion = new mysqli($this->servidor,$this->usuario,$this->contrasena,$this->basedatos);
 			$this->conexion->set_charset("utf8");
 		}
 		function cerrar(){
-			$this->conexion->close();	
+			$this->conexion->close();
 		}
 	}
-?> 
+?>
